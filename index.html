@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Вики</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #0f0f0f;
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            flex-direction: column;
+        }
+        .container { position: relative; text-align: center; }
+        .heart {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            margin: 0 auto;
+            animation: heartbeat 1.2s infinite;
+        }
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 52px;
+            height: 80px;
+            border-radius: 50px 50px 0 0;
+            background: #e91e63;
+            box-shadow: 0 0 20px #e91e63;
+        }
+        .heart::before { left: 50px; transform: rotate(-45deg); transform-origin: 0 100%; }
+        .heart::after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+        .text {
+            margin-top: 40px;
+            color: #eee;
+            font-size: 1.3rem;
+            opacity: 0;
+            animation: fadeIn 2s forwards 0.5s;
+            line-height: 1.6;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        .highlight {
+            color: #e91e63;
+            font-weight: bold;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart"></div>
+        <div class="text">
+            Эта валентинка для тебя - Виктория,и она никогда не потеряется :)<br>
+            <span class="highlight">Status: "Моя и только моя";</span><br>
+            <br>
+            Малышка, я тебя очень сильно люблю <3.
+        </div>
+    </div>
+</body>
+</html>
